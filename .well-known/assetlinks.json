@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.isobbuggin.twa",
+        "sha256_cert_fingerprints": ["B4:6D:F5:56:E7:32:2C:3B:FE:C2:97:36:53:F0:F8:C6:31:DC:0E:6A:38:55:0A:14:D9:30:73:B7:4D:69:5B:5F"]
+      }
+    }]
