@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#18202F">
+<meta name="theme-color" content="#121927">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Trade Lab">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>FBA Trade Lab</title>
 <style>
 /* ===== CSS ===== */
@@ -180,15 +186,54 @@ details>summary{cursor:pointer;color:var(--muted);padding:6px 0;font-weight:600}
 .hint{background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-size:15.5px;color:var(--mut2)}
 code{background:var(--chip);padding:1px 5px;border-radius:5px;font-size:12px}
 input[type=range]{accent-color:var(--acc);vertical-align:middle}
+
+/* ===== PHONE LAYOUT (≤768px; desktop untouched): bottom tab bar, compact header, single-column cards, 44px targets, 16px inputs, bottom sheets ===== */
+#btabs,#moresheet,#sheetbg,.pk-x{display:none}
+@media(max-width:768px){
+ html{-webkit-text-size-adjust:100%}
+ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+ header{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"logo bell ref" "mine mine theme";gap:6px 8px;align-items:center;padding:calc(8px + env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 8px max(10px,env(safe-area-inset-left))}
+ header>div:first-child{grid-area:logo;min-width:0}header .sp,#lgsub,#upd{display:none}.logo{font-size:20px;white-space:nowrap}
+ #mineLbl{grid-area:mine;display:flex;align-items:center;gap:6px;min-width:0}#mineLbl select{flex:1;min-width:0;max-width:none!important}
+ #themeLbl{grid-area:theme;display:flex;align-items:center;gap:4px}#themeLbl select{max-width:118px!important}
+ #bell{grid-area:bell;min-width:44px}#refresh{grid-area:ref;padding:0 12px}
+ nav#tabs{display:none}
+ #btabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;gap:2px;background:var(--hdr);border-top:1px solid var(--line);padding:4px max(4px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+ #btabs button{flex:1;min-width:0;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:0;border-radius:12px;color:var(--muted);font:700 11.5px/1.1 inherit;cursor:pointer}
+ #btabs button span{font-size:21px;line-height:1}#btabs button.on{color:var(--acc);background:var(--acc-soft)}
+ #sheetbg.on{display:block;position:fixed;inset:0;background:rgba(5,10,20,.62);z-index:55}
+ #moresheet.on{display:block;position:fixed;left:0;right:0;bottom:0;z-index:56;background:var(--card);border-top:1px solid var(--acc2);border-radius:18px 18px 0 0;padding:4px 14px calc(14px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto;transition:transform .15s}
+ #moresheet button[data-tab]{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:0 10px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--text);font:600 17px inherit;text-align:left;cursor:pointer}#moresheet button[data-tab].on{color:var(--acc)}
+ .grip{width:44px;height:5px;border-radius:3px;background:var(--line);margin:6px auto 8px}
+ .grid2,.bwrap,.tfgrid,.mugrid{grid-template-columns:minmax(0,1fr)!important}
+ main{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+ button,.btn,.btn.sm,select,.subtabs button,.pk-btn{min-height:44px}.btn.sm{padding:8px 12px}
+ input,select,textarea{font-size:16px!important}input[type=text],input[type=search],input[type=number]{min-height:44px}
+ input[type=checkbox],input[type=radio]{width:22px;height:22px;flex:none}input[type=range]{min-height:32px}
+ label:has(>input[type=checkbox]),label:has(>input[type=radio]){min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 4px}
+ .pk-o{min-height:52px}.pk-btn{max-width:100%;min-width:0}.tfbox{max-width:100%}.tfbox .pk{min-width:0;flex:1}.tfbox .pk-btn{width:100%}.tfboxes .tfbox{flex:1 1 100%}
+ #bellpop{position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;width:auto!important;max-width:none!important;max-height:82vh!important;border-radius:18px 18px 0 0!important;padding:8px 14px calc(16px + env(safe-area-inset-bottom))!important;z-index:57!important;transition:transform .15s}
+ #bellpop::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 8px}
+ #modal{align-items:flex-end;padding:0}#modal .box{max-width:none;border-radius:18px 18px 0 0;max-height:92vh;overflow:auto;margin-top:auto;padding:22px 14px calc(18px + env(safe-area-inset-bottom));transition:transform .15s}
+ #modal .box::before{content:"";position:absolute;top:7px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:var(--line)}#modal .x{width:44px;height:44px;font-size:28px;top:4px;right:4px}
+ #pkpop.pk-full{inset:0!important;width:auto!important;max-height:none!important;border-radius:0;border:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+ .pk-hd{display:flex;gap:6px;align-items:center;padding:8px}.pk-hd .pk-q{margin:0;flex:1}.pk-x{display:inline-flex;align-items:center;justify-content:center;min-width:44px}
+ #toast{bottom:calc(80px + env(safe-area-inset-bottom))}
+ .tw,.glw{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+ table.glog{width:max-content;min-width:100%}table.glog th:last-child,table.glog td:last-child{padding-right:18px}
+ table.cmp{width:max-content;min-width:100%}table.cmp th:last-child,table.cmp td:last-child{padding-right:18px}
+ .tw>table{width:max-content;min-width:100%}.tw th,.tw td{white-space:nowrap}
+ #tipbox{max-width:calc(100vw - 24px)}.card{overflow-wrap:anywhere}
+}
 </style>
 </head>
 <body>
 <header>
  <div><div class="logo">FBA <b>Trade Lab</b></div><div class="sub" id="lgsub">Dynasty trade calculator · player comparison · NBA news</div></div>
  <div class="sp"></div>
- <label class="sub">My team <select id="mine"></select></label>
+ <label class="sub" id="mineLbl">My team <select id="mine"></select></label>
  <span class="sub" id="upd"></span>
- <label class="sub" title="Color theme">🎨 <select id="theme" aria-label="Color theme"></select></label>
+ <label class="sub" id="themeLbl" title="Color theme">🎨 <select id="theme" aria-label="Color theme"></select></label>
  <button class="btn bell" id="bell" data-act="bell" aria-label="Social Feed notifications" aria-haspopup="dialog">🔔<span class="badge" id="bellN" style="display:none">0</span></button>
  <button class="btn" id="refresh" data-act="refresh">↻ Refresh</button>
 </header>
@@ -209,6 +254,17 @@ input[type=range]{accent-color:var(--acc);vertical-align:middle}
 <main id="view"><div class="empty"><span class="spin"></span> Loading Sleeper data…</div></main>
 <div id="modal"><div class="box"><button class="x" data-act="close">×</button><div id="mbody"></div></div></div>
 <div id="toast"></div>
+<nav id="btabs" aria-label="Main views">
+ <button data-tab="trade"><span>⚖️</span>Trade</button>
+ <button data-tab="board"><span>📌</span>Board</button>
+ <button data-tab="players"><span>👥</span>Players</button>
+ <button data-tab="matchups"><span>🆚</span>Matchups</button>
+ <button data-act="more" id="bmore" aria-haspopup="dialog"><span>☰</span>More</button>
+</nav>
+<div id="sheetbg"></div>
+<div id="moresheet" role="dialog" aria-label="More views"><div class="grip"></div><div class="row"><b>More</b><span class="sp"></span><button class="btn sm ghost" data-act="moreClose" aria-label="Close">✕</button></div>
+ <button data-tab="compare">📊 Compare</button><button data-tab="injury">🩹 Injury Risk</button><button data-tab="schedule">📅 Schedule</button><button data-tab="feed">📰 Social Feed</button><button data-tab="lineups">🏀 Lineups</button><button data-tab="data">🛠 Data</button>
+</div>
 <!-- Optional drop-in news file (same folder). Missing file = harmless console 404. Format: see Data tab / notes. -->
 <script src="news-drop.js"></script>
 <script>
@@ -866,13 +922,18 @@ function updateBell(){if(!S.d)return;const items=buildFeed();let seen=LS.get(see
  S.seen=new Set(seen.ids);S.unreadAll=items.filter(x=>x.id&&!S.seen.has(x.id));S.unread=S.unreadAll.filter(x=>S.bellCats.has(x.type));setBell(S.unread.length)}
 function markSeen(){const ids=buildFeed().map(x=>x.id);LS.set(seenKey(),{t:Date.now(),ids:ids.slice(0,2000)});S.seen=new Set(ids);S.unread=[];S.unreadAll=[];setBell(0)}
 const bellOpen=()=>{const p=$('#bellpop');return !!p&&p.style.display==='block'};
-function closeBell(){const p=$('#bellpop');if(p)p.style.display='none'}
+function closeBell(){const p=$('#bellpop');if(p)p.style.display='none';sheetBg()}
+// phone sheets: More menu + shared backdrop (the bell popover and player card become bottom sheets via CSS)
+const MORE_TABS=['compare','injury','schedule','feed','lineups','data'];
+function sheetBg(){const b=$('#sheetbg'),m=$('#moresheet');if(b)b.classList.toggle('on',innerWidth<=768&&(!!(m&&m.classList.contains('on'))||bellOpen()))}
+function moreOpen(){$('#moresheet').classList.add('on');sheetBg()}
+function moreClose(){const m=$('#moresheet');if(m)m.classList.remove('on');sheetBg()}
 function bellPopHTML(){const on=x=>S.bellCats.has(x.type),snap=(S.bellSnap||[]).filter(on),list=snap.length?snap.slice(0,8):buildFeed().filter(on).slice(0,5),allOn=BELLT.every(([k])=>S.bellCats.has(k));
  return '<div class="row"><b>'+(snap.length?'🔔 '+snap.length+' new post'+(snap.length>1?'s':''):'No new posts · latest')+'</b><span class="sp"></span><button class="btn sm ghost" data-act="bellClose" aria-label="Close">✕</button></div>'+
   '<div class="bellf" role="group" aria-label="Notify me about"><label><input type="checkbox" data-ch="bellall"'+(allOn?' checked':'')+'> <b>Everything</b></label>'+BELLT.map(([k,l])=>'<label><input type="checkbox" data-ch="bellcat" data-k="'+k+'"'+(S.bellCats.has(k)?' checked':'')+'> '+l+'</label>').join('')+'</div>'+
   (!S.bellCats.size?'<div class="empty">No categories selected: the bell stays quiet.</div>':list.length?list.map(x=>{const i=x.pid?S.PI[x.pid]||{}:{};return '<div class="post" style="padding:8px 0">'+(x.pid?img(x.pid,'sm'):x.team?nlogo(x.team,32):'<div class="ini">NBA</div>')+'<div class="pb"><div class="xs mut">'+(x.pid?'<b>'+esc(i.n)+'</b> · ':'')+(x.t?ago(x.t):'—')+' · '+esc(x.src)+'</div><div class="sm"><span class="pill '+x.type+'">'+(TYPEL[x.type]||x.type)+'</span> '+esc(x.title)+'</div></div></div>'}).join(''):'<div class="empty">Nothing in these categories yet.</div>')+
   '<div class="row" style="margin-top:8px"><button class="btn pri sm" data-act="bellFeed">Open Social Feed →</button></div>'}
-function openBell(){const p=$('#bellpop');if(!p||!S.d)return;updateBell();S.bellSnap=(S.unreadAll||[]).slice();p.innerHTML=bellPopHTML();p.style.display='block';markSeen()}
+function openBell(){const p=$('#bellpop');if(!p||!S.d)return;updateBell();S.bellSnap=(S.unreadAll||[]).slice();p.innerHTML=bellPopHTML();p.style.display='block';markSeen();sheetBg()}
 function rerenderBell(){const p=$('#bellpop');if(p&&p.style.display==='block')p.innerHTML=bellPopHTML()}
 const saveBellCats=()=>{LS.set('bellCats',[...S.bellCats]);updateBell();rerenderBell()};
 
@@ -1117,7 +1178,8 @@ function prow(id,act){const i=S.PI[id]||{},o=S.P[id]||{},v=S.V[id]||{};
 function setBusy(){const b=$('#refresh'),auto=S.busy&&S.autoRun,u=$('#upd');if(b)b.innerHTML=S.busy&&!auto?'<span class="spin"></span> Loading':'↻ Refresh';
  if(u)u.innerHTML=auto?'<span class="spin"></span> Updating…':S.last?'Updated '+new Date(S.last).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+' · '+autoLabel():''}
 function render(){
- document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===S.tab));
+ document.querySelectorAll('#tabs button,#btabs button[data-tab],#moresheet button[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===S.tab||(S.tab==='leaders'&&b.dataset.tab==='players')));
+ {const bm=$('#bmore');if(bm)bm.classList.toggle('on',MORE_TABS.includes(S.tab))}
  updateBell();if(S.tab==='feed')(S.unreadAll||[]).forEach(x=>S.newIds.add(x.id));else S.newIds=new Set();
  const lg=S.d&&S.d.lg,core=['league','rosters','users','season','sched'],bad=core.filter(k=>S.status[k]&&!S.status[k].ok).length;
  $('#lgsub').innerHTML=lg?'<span class="dot '+(bad?'warn':'ok')+'"></span>'+esc(lg.name||'FBA')+' · '+(lg.total_rosters||S.T.length)+'-team dynasty · '+esc(S.league)+(S.league!==DEFAULT_LEAGUE?' <span class="warn">(URL override)</span>':'')+' · week '+S.d.week:'Dynasty trade calculator · player comparison · NBA news';
@@ -1149,10 +1211,10 @@ const pkOptRow=(x,i)=>{if(x.g!=null)return '<div class="pk-g">'+esc(x.g)+'</div>
  return '<div class="pk-o" role="option" aria-selected="false" data-act="pkPick" data-i="'+i+'" data-s="'+esc(((id?S.PI[id].n+' '+pkMeta(id):x.t)||'').toLowerCase())+'">'+(id?pkFace(id,32)+'<span class="pk-l"><b>'+esc(S.PI[id].n)+'</b><small>'+esc(pkMeta(id))+'</small></span>':'<span class="pk-l"><b>'+esc(x.t)+'</b></span>')+'</div>'};
 const pkIsOpen=()=>{const p=$('#pkpop');return !!p&&p.style.display==='flex'};
 function pkClose(){const p=$('#pkpop');if(p){p.style.display='none';p.innerHTML=''}PK.el=null}
-function pkPlace(a){const p=$('#pkpop'),r=a.getBoundingClientRect(),vw=innerWidth,vh=innerHeight,w=vw<600?vw-16:Math.max(320,Math.min(440,r.width+40)),h=Math.min(460,vh*.6);
- p.style.width=w+'px';p.style.left=(vw<600?8:Math.max(8,Math.min(r.left,vw-w-8)))+'px';p.style.maxHeight=h+'px';p.style.top=(vh-r.bottom>=h+8||r.top<h?r.bottom+4:r.top-h-4)+'px'}
+function pkPlace(a){const p=$('#pkpop'),r=a.getBoundingClientRect(),vw=innerWidth,vh=innerHeight,ph=vw<=768,w=ph?vw-16:Math.max(320,Math.min(440,r.width+40)),h=Math.min(460,vh*.6);p.classList.toggle('pk-full',ph&&PK.mode==='sel');if(ph&&PK.mode==='sel'){p.style.width=p.style.left=p.style.top=p.style.maxHeight='';return}
+ p.style.width=w+'px';p.style.left=(ph?8:Math.max(8,Math.min(r.left,vw-w-8)))+'px';p.style.maxHeight=h+'px';p.style.top=(vh-r.bottom>=h+8||r.top<h?r.bottom+4:r.top-h-4)+'px'}
 function pkOpen(a,items,mode,q){const p=$('#pkpop');if(!p)return;PK.el=a;PK.items=items;PK.mode=mode;
- p.innerHTML=(mode==='sel'?'<input class="pk-q" type="search" placeholder="Search players…" aria-label="Search players" autocomplete="off">':'')+'<div class="pk-list" role="listbox">'+items.map(pkOptRow).join('')+'<div class="pk-none" style="display:none">No matching players</div></div>';
+ p.innerHTML=(mode==='sel'?'<div class="pk-hd"><input class="pk-q" type="search" placeholder="Search players…" aria-label="Search players" autocomplete="off"><button type="button" class="btn sm ghost pk-x" data-act="pkClose" aria-label="Close">✕</button></div>':'')+'<div class="pk-list" role="listbox">'+items.map(pkOptRow).join('')+'<div class="pk-none" style="display:none">No matching players</div></div>';
  p.style.display='flex';pkPlace(a);if(mode==='sel')p.querySelector('.pk-q').focus();pkFilter(q||'')}
 const pkVis=()=>[...$('#pkpop').querySelectorAll('.pk-o')].filter(o=>o.style.display!=='none');
 function pkFilter(q){q=String(q||'').toLowerCase().trim();const p=$('#pkpop'),lim=PK.mode==='in'?60:1e9;let n=0;
@@ -1171,7 +1233,12 @@ document.addEventListener('keydown',e=>{if(!pkIsOpen())return;const t=e.target,m
  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();pkMove(e.key==='ArrowDown'?1:-1)}
  else if(e.key==='Enter'){const o=pkVis().find(x=>x.classList.contains('on'));if(o){e.preventDefault();e.stopPropagation();pkPick(o.dataset.i)}}
  else if(e.key==='Escape'){e.stopPropagation();const a=PK.el;pkClose();if(a&&a.focus)a.focus()}else if(e.key==='Tab')pkClose()},true);
-window.addEventListener('scroll',()=>{if(pkIsOpen()&&innerWidth>=600)pkClose()},{passive:true});
+window.addEventListener('scroll',()=>{if(pkIsOpen()&&innerWidth>768)pkClose()},{passive:true});
+// phone: swipe a bottom sheet down to close it (More menu, bell popover, player card)
+(()=>{let st=null;const shut=sh=>{if(sh.id==='moresheet')moreClose();else if(sh.id==='bellpop')closeBell();else $('#modal').classList.remove('on')};
+ document.addEventListener('touchstart',e=>{const sh=e.target.closest&&e.target.closest('#moresheet,#bellpop,#modal .box');st=sh&&innerWidth<=768&&sh.scrollTop<=0?{sh,y:e.touches[0].clientY}:null},{passive:true});
+ document.addEventListener('touchmove',e=>{if(st){const dy=e.touches[0].clientY-st.y;st.sh.style.transform=dy>0?'translateY('+dy+'px)':''}},{passive:true});
+ document.addEventListener('touchend',e=>{if(!st)return;const dy=e.changedTouches[0].clientY-st.y,sh=st.sh;sh.style.transform='';st=null;if(dy>80)shut(sh)},{passive:true})})();
 
 /* --- Trade tab: Custom / any-player mode (same evalTrade engine, no FBA rosters; tc_ctrade) --- */
 const ctrIn=id=>S.ctr.a.concat(S.ctr.b).some(i=>i.k==='p'&&i.id===id);
@@ -1652,7 +1719,8 @@ function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';cl
 function addToTrade(s,it){const X=S.trade[s];if(it.k==='p'&&X.items.some(x=>x.k==='p'&&x.id===it.id))return;if(it.k==='k'&&X.items.some(x=>x.k==='k'&&x.key===it.key))return;X.items.push(it);saveTrade()}
 function recalc(){values();cleanTrade();render()}
 document.addEventListener('click',e=>{if(pkIsOpen()&&!e.target.closest('#pkpop')&&!e.target.closest('.pk-btn')&&e.target!==PK.el)pkClose();if(bellOpen()&&!e.target.closest('#bellpop')&&!e.target.closest('#bell'))closeBell();
- const tb=e.target.closest('#tabs button');if(tb){S.tab=tb.dataset.tab;LS.set('tab',S.tab);render();window.scrollTo(0,0);return}
+ if(e.target.id==='sheetbg'){moreClose();closeBell();return}
+ const tb=e.target.closest('#tabs button,#btabs button[data-tab],#moresheet button[data-tab]');if(tb){moreClose();S.tab=tb.dataset.tab;LS.set('tab',S.tab);render();window.scrollTo(0,0);return}
  if(e.target.id==='modal'){$('#modal').classList.remove('on');return}
  const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,id=el.dataset.id,s=el.dataset.s;
  if(el.tagName==='A')e.preventDefault();
@@ -1664,6 +1732,8 @@ document.addEventListener('click',e=>{if(pkIsOpen()&&!e.target.closest('#pkpop')
   case 'add':addToTrade(s,{k:'p',id});render();break;
   case 'pkOpen':if(pkIsOpen()&&PK.el===el)pkClose();else pkOpen(el,pkFromSelect(el.closest('.pk').querySelector('select')),'sel');break;
   case 'pkPick':pkPick(el.dataset.i);break;
+  case 'pkClose':pkClose();break;
+  case 'more':moreOpen();break;case 'moreClose':moreClose();break;
   case 'tmode':S.ctr.on=el.dataset.k==='custom';LS.set('ctrade',S.ctr);render();break;
   case 'crm':S.ctr[el.dataset.s].splice(+el.dataset.j,1);LS.set('ctrade',S.ctr);render();break;
   case 'cswap':[S.ctr.a,S.ctr.b]=[S.ctr.b,S.ctr.a];LS.set('ctrade',S.ctr);render();break;
@@ -1802,7 +1872,7 @@ document.addEventListener('input',e=>{const el=e.target,f=el.dataset&&el.dataset
  if(f==='lb'){S.lb.q=el.value;S.lb.n=50;clearTimeout(S._lq);S._lq=setTimeout(()=>{const b=$('#lbBody');if(b)b.innerHTML=lbBody()},150);return}
  if(f==='lineups'){S.lu.q=el.value;clearTimeout(S._luq);S._luq=setTimeout(()=>{const g=$('#lineups');if(g)g.innerHTML=luGrid()},150);return}
  const box=document.getElementById(f),q=normName(el.value);if(box)box.querySelectorAll('.pl').forEach(r=>r.style.display=!q||(r.dataset.name||'').includes(q)?'':'none')});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#modal').classList.remove('on');closeBell()}if(e.key==='Enter'&&e.target.id==='cmpq')$('[data-act="cmpAdd"]').click();if(e.key==='Enter'&&/^inj[AB]$/.test(e.target.id))$('[data-act="injGo"]').click();if(e.key==='Enter'&&e.target.id==='plq')$('[data-act="plGo"]').click();if(e.key==='Enter'&&e.target.id==='toq')$('[data-act="toAdd"]').click()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#modal').classList.remove('on');closeBell();moreClose()}if(e.key==='Enter'&&e.target.id==='cmpq')$('[data-act="cmpAdd"]').click();if(e.key==='Enter'&&/^inj[AB]$/.test(e.target.id))$('[data-act="injGo"]').click();if(e.key==='Enter'&&e.target.id==='plq')$('[data-act="plGo"]').click();if(e.key==='Enter'&&e.target.id==='toq')$('[data-act="toAdd"]').click()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.autoMs>0&&S.last&&Date.now()-S.last>S.autoMs)autoTick()});
 const tipEl=document.createElement('div');tipEl.id='tipbox';tipEl.setAttribute('role','tooltip');document.body.appendChild(tipEl);
 function showTip(el){tipEl.textContent=el.dataset.tip||'';tipEl.style.display='block';const r=el.getBoundingClientRect(),w=tipEl.offsetWidth,h=tipEl.offsetHeight,W=innerWidth,H=innerHeight;let x=Math.min(Math.max(8,r.left),Math.max(8,W-w-8)),y=r.bottom+6;
